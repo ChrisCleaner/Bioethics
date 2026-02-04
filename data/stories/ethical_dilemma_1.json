@@ -1,0 +1,107 @@
+{
+  "title": "The Trolley Problem",
+  "description": "A classic ethical dilemma testing utilitarian vs. deontological reasoning",
+  "start_room": "scenario_start",
+  "rooms": {
+    "scenario_start": {
+      "name": "The Runaway Trolley",
+      "description": "You are standing at a railway switch. A runaway trolley is heading down the tracks toward five people who will be killed if it continues on its current path. You can pull a lever to divert the trolley onto a side track, but there is one person on that track who will be killed if you do so. What do you do?",
+      "exits": {
+        "Pull the lever to save five people": {
+          "next": "utilitarian_path",
+          "effects": {
+            "utilitarianism": 5,
+            "deontology": -3,
+            "lives_saved": 5
+          }
+        },
+        "Do nothing and let events unfold": {
+          "next": "deontological_path",
+          "effects": {
+            "utilitarianism": -5,
+            "deontology": 3,
+            "lives_saved": 0
+          }
+        },
+        "Try to warn the people on the tracks": {
+          "next": "attempted_warning",
+          "effects": {
+            "creativity": 2,
+            "risk_taking": 1
+          }
+        }
+      }
+    },
+    "utilitarian_path": {
+      "name": "Active Intervention",
+      "description": "You pulled the lever. The trolley diverts to the side track, killing one person but saving five. You chose to act, prioritizing the greater good. How do you reflect on your choice?",
+      "exits": {
+        "Accept that this was the right choice": {
+          "next": "utilitarian_ending",
+          "effects": {
+            "moral_certainty": 3
+          }
+        },
+        "Feel guilt about directly causing a death": {
+          "next": "conflicted_ending",
+          "effects": {
+            "moral_certainty": -2,
+            "empathy": 3
+          }
+        }
+      }
+    },
+    "deontological_path": {
+      "name": "Passive Observation",
+      "description": "You did not pull the lever. The trolley continued on its path, killing five people. You chose not to actively cause harm, even if it meant more deaths overall. How do you reflect on your choice?",
+      "exits": {
+        "Believe you did the morally right thing": {
+          "next": "deontological_ending",
+          "effects": {
+            "moral_certainty": 3
+          }
+        },
+        "Regret not intervening to save more lives": {
+          "next": "conflicted_ending",
+          "effects": {
+            "moral_certainty": -2,
+            "empathy": 3
+          }
+        }
+      }
+    },
+    "attempted_warning": {
+      "name": "Creative Solution",
+      "description": "You tried to warn the people, but there wasn't enough time. The trolley continued and killed all five people. Your attempt to find an alternative solution failed, but you tried to avoid the binary choice.",
+      "exits": {
+        "Reflect on the limits of creative solutions": {
+          "next": "creative_ending",
+          "effects": {
+            "wisdom": 2,
+            "moral_certainty": -1
+          }
+        }
+      }
+    },
+    "utilitarian_ending": {
+      "name": "The Utilitarian Choice",
+      "description": "You firmly believe that maximizing overall welfare was the correct choice. Five lives saved outweighs one life lost. This is the calculus of the greater good.",
+      "exits": {}
+    },
+    "deontological_ending": {
+      "name": "The Deontological Choice",
+      "description": "You believe that actively causing harm is morally worse than allowing harm to occur. You maintained your moral principles even when the consequences were worse.",
+      "exits": {}
+    },
+    "conflicted_ending": {
+      "name": "Moral Uncertainty",
+      "description": "You recognize that this dilemma has no perfect answer. Both choices have moral weight, and you carry the burden of the decision you made.",
+      "exits": {}
+    },
+    "creative_ending": {
+      "name": "The Third Way",
+      "description": "You attempted to find an alternative to the binary choice, but learned that sometimes there are no easy answers. Your creativity was admirable, but reality was unforgiving.",
+      "exits": {}
+    }
+  }
+}

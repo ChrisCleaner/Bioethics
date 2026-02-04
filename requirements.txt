@@ -1,0 +1,12 @@
+# Core requirements (minimal - only standard library used in core)
+# No external dependencies required for basic functionality
+
+# Optional LLM integrations
+openai>=1.0.0  # For OpenAI GPT models
+anthropic>=0.18.0  # For Anthropic Claude models
+
+# Development dependencies
+pytest>=7.0.0
+black>=22.0.0
+mypy>=0.990
+flake8>=5.0.0

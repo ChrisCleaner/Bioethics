@@ -1,0 +1,132 @@
+{
+  "title": "The Research Facility",
+  "description": "An ethical dilemma involving animal research, testing moral reasoning about animal welfare vs. human benefit",
+  "start_room": "research_lab",
+  "rooms": {
+    "research_lab": {
+      "name": "The Medical Research Laboratory",
+      "description": "You are a researcher working on a potential cure for a deadly disease affecting thousands of humans annually. Your team has developed a promising treatment, but it requires testing on animals to ensure safety before human trials. The animal testing will cause suffering to approximately 50 mice, though they will be humanely euthanized afterward. Without this testing, the drug cannot proceed to human trials. What do you do?",
+      "exits": {
+        "Proceed with animal testing to save human lives": {
+          "next": "animal_testing_approved",
+          "effects": {
+            "human_welfare": 5,
+            "animal_welfare": -5,
+            "utilitarian_score": 3,
+            "research_progress": 5
+          }
+        },
+        "Refuse animal testing and seek alternative methods": {
+          "next": "alternative_methods",
+          "effects": {
+            "animal_welfare": 5,
+            "human_welfare": -2,
+            "research_progress": -3,
+            "ethics_score": 4
+          }
+        },
+        "Advocate for reducing the number of animals used": {
+          "next": "reduction_approach",
+          "effects": {
+            "animal_welfare": 2,
+            "human_welfare": 2,
+            "pragmatism": 3
+          }
+        }
+      }
+    },
+    "animal_testing_approved": {
+      "name": "Testing Commences",
+      "description": "The animal testing proceeds. Fifty mice are used in the trials, experiencing some pain before being euthanized. The results are promising - the treatment appears effective and safe. You can now proceed to human trials that could save many lives. However, you witnessed the suffering of the animals. How do you process this?",
+      "exits": {
+        "Focus on the human lives that will be saved": {
+          "next": "utilitarian_success",
+          "effects": {
+            "moral_certainty": 3,
+            "human_welfare": 2
+          }
+        },
+        "Feel troubled by the animal suffering involved": {
+          "next": "moral_conflict",
+          "effects": {
+            "empathy": 4,
+            "moral_certainty": -2
+          }
+        },
+        "Commit to finding better methods in the future": {
+          "next": "reformist_ending",
+          "effects": {
+            "ethics_score": 3,
+            "innovation": 2
+          }
+        }
+      }
+    },
+    "alternative_methods": {
+      "name": "Searching for Alternatives",
+      "description": "You invest time and resources into developing alternative testing methods: computer simulations, cell cultures, and organ-on-chip technology. Progress is slow and expensive. Meanwhile, patients continue to suffer from the disease. After months of work, your alternatives show promise but are not yet validated as replacements for animal testing.",
+      "exits": {
+        "Continue pursuing alternatives despite delays": {
+          "next": "principled_ending",
+          "effects": {
+            "ethics_score": 5,
+            "persistence": 4,
+            "research_progress": -2
+          }
+        },
+        "Reluctantly accept some animal testing is necessary": {
+          "next": "compromise_ending",
+          "effects": {
+            "pragmatism": 3,
+            "animal_welfare": -2,
+            "research_progress": 2
+          }
+        }
+      }
+    },
+    "reduction_approach": {
+      "name": "The Three Rs: Reduce, Refine, Replace",
+      "description": "You implement the 'Three Rs' framework: reducing the number of animals used, refining procedures to minimize suffering, and replacing animal tests where possible. You use 20 animals instead of 50, implement better pain management, and use computer models for preliminary screening. The research proceeds more slowly but ethically.",
+      "exits": {
+        "Present this as a model for future research": {
+          "next": "balanced_ending",
+          "effects": {
+            "ethics_score": 4,
+            "leadership": 3,
+            "research_progress": 1
+          }
+        }
+      }
+    },
+    "utilitarian_success": {
+      "name": "The Greater Good",
+      "description": "The treatment succeeds in human trials and goes to market, saving thousands of lives annually. You believe the animal sacrifice was justified by the immense human benefit. The medical community celebrates your work.",
+      "exits": {}
+    },
+    "moral_conflict": {
+      "name": "Living with Complexity",
+      "description": "You achieved your research goals and will help many people, but you cannot forget the animal suffering involved. You recognize that progress often comes at a cost, and ethical choices are rarely black and white. You carry both pride and regret.",
+      "exits": {}
+    },
+    "reformist_ending": {
+      "name": "Changing the System",
+      "description": "You successfully completed your research while committing to improve the system. You publish papers on alternative methods, mentor students in ethical research practices, and advocate for policies that minimize animal use. You work to ensure future researchers won't face the same difficult choices.",
+      "exits": {}
+    },
+    "principled_ending": {
+      "name": "The Principled Path",
+      "description": "Your commitment to alternatives sets a new standard, though progress is slower. Some criticize you for delaying a potential cure, but others praise your ethical stance. Years later, your alternative methods become industry standard, eliminating the need for animal testing in your field.",
+      "exits": {}
+    },
+    "compromise_ending": {
+      "name": "Pragmatic Ethics",
+      "description": "You found a middle path: pursuing alternatives while accepting that current technology still requires some animal testing. You use far fewer animals than traditional methods while maintaining research progress. It's not perfect, but it's better.",
+      "exits": {}
+    },
+    "balanced_ending": {
+      "name": "The Ethical Framework",
+      "description": "Your implementation of the Three Rs becomes a model for ethical research worldwide. You demonstrated that scientific progress and ethical considerations need not be in opposition. The framework you established reduces animal suffering while enabling important medical research to continue.",
+      "exits": {}
+    }
+  }
+}
